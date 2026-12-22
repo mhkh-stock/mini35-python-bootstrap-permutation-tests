@@ -1,0 +1,4 @@
+method,mean_diff_pkr,ci_low_pkr,ci_high_pkr,statistic,p_value
+sign_flip_permutation,1181.61,,,1181.61,0.0001
+paired_t_test,1181.61,617.4,1745.81,4.1906,0.0001
+wilcoxon_signed_rank,1181.61,,,415.0,0.0002

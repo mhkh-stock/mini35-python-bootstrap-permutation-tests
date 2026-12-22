@@ -1,0 +1,6 @@
+row_type,name,n,mean_pkr,median_pkr,sd_pkr,statistic_f,p_value
+group,Website,90,6055.22,5097.4,3608.52,,
+group,WhatsApp,80,8108.27,6808.4,4765.48,,
+group,Marketplace,70,6248.76,5684.53,3916.52,,
+test,permutation_anova,240,,,,6.1479,0.0019
+test,classical_anova,240,,,,6.1479,0.0025

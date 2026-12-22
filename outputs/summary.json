@@ -1,0 +1,345 @@
+{
+  "headline": {
+    "business": "Quetta Dry Fruits Online (fictional, SAMPLE)",
+    "orders": 240,
+    "paired_customers": 60,
+    "campaign_weeks": 52,
+    "resamples_per_lesson": 10000,
+    "alpha": 0.05,
+    "mean_revenue_pkr": 6796.02,
+    "median_revenue_pkr": 5896.78,
+    "whatsapp_minus_website_pkr": 2053.05,
+    "whatsapp_website_ratio": 1.3391,
+    "loyalty_mean_lift_pkr": 1181.61,
+    "ad_spend_revenue_r": 0.8413,
+    "slope_pkr_per_pkr": 4.5544
+  },
+  "lessons": {
+    "lesson_01_bootstrap_ci_mean": {
+      "title": "Bootstrap CI for mean revenue per order",
+      "question": "How precisely do we know average order value?",
+      "concept": "resample orders with replacement; percentile interval vs t interval",
+      "rows": 4,
+      "columns": [
+        "method",
+        "estimate_pkr",
+        "se_pkr",
+        "ci_low_pkr",
+        "ci_high_pkr",
+        "ci_width_pkr"
+      ],
+      "results": {
+        "n_orders": 240,
+        "mean_revenue_pkr": 6796.02,
+        "sd_revenue_pkr": 4201.76,
+        "bootstrap_se_pkr": 270.95,
+        "classical_se_pkr": 271.22,
+        "percentile_ci": [
+          6277.54,
+          7334.83
+        ],
+        "t_ci": [
+          6261.73,
+          7330.31
+        ],
+        "bootstrap_bias_pkr": 3.8
+      }
+    },
+    "lesson_02_bootstrap_ci_median": {
+      "title": "Bootstrap CI for median revenue (skewed)",
+      "question": "What is the typical order, when big orders skew the mean?",
+      "concept": "bootstrap median vs order-statistic (sign-test) interval",
+      "rows": 3,
+      "columns": [
+        "statistic",
+        "method",
+        "estimate_pkr",
+        "ci_low_pkr",
+        "ci_high_pkr",
+        "ci_width_pkr"
+      ],
+      "results": {
+        "median_revenue_pkr": 5896.78,
+        "mean_revenue_pkr": 6796.02,
+        "mean_minus_median_pkr": 899.23,
+        "skewness": 1.4791,
+        "median_bootstrap_ci": [
+          5341.07,
+          6380.13
+        ],
+        "median_order_statistic_ci": [
+          5302.08,
+          6374.2
+        ],
+        "median_bootstrap_se_pkr": 316.64
+      }
+    },
+    "lesson_03_percentile_basic_bca": {
+      "title": "Percentile vs basic vs BCa intervals",
+      "question": "Does the interval method matter for skewed revenue?",
+      "concept": "BCa bias correction z0 + jackknife acceleration, by hand",
+      "rows": 4,
+      "columns": [
+        "method",
+        "estimate_pkr",
+        "ci_low_pkr",
+        "ci_high_pkr",
+        "ci_width_pkr",
+        "ci_centre_pkr",
+        "z0",
+        "acceleration"
+      ],
+      "results": {
+        "percentile_ci": [
+          6277.54,
+          7334.83
+        ],
+        "basic_ci": [
+          6257.21,
+          7314.5
+        ],
+        "bca_ci": [
+          6305.77,
+          7360.18
+        ],
+        "bca_z0": 0.0125,
+        "bca_acceleration": 0.015913,
+        "bca_alpha1": 0.0303,
+        "bca_alpha2": 0.9798,
+        "bca_centre_shift_vs_percentile_pkr": 26.79
+      }
+    },
+    "lesson_04_permutation_two_sample": {
+      "title": "Two-sample permutation test (channel)",
+      "question": "Do WhatsApp orders really beat Website orders?",
+      "concept": "shuffle channel labels; Welch t-test comparison",
+      "rows": 2,
+      "columns": [
+        "method",
+        "diff_pkr",
+        "ci_low_pkr",
+        "ci_high_pkr",
+        "statistic",
+        "p_value"
+      ],
+      "results": {
+        "n_website": 90,
+        "n_whatsapp": 80,
+        "mean_website_pkr": 6055.22,
+        "mean_whatsapp_pkr": 8108.27,
+        "observed_diff_pkr": 2053.05,
+        "permutation_p": 0.0015,
+        "welch_t": 3.1361,
+        "welch_df": 146.31,
+        "welch_p": 0.0021,
+        "welch_ci": [
+          759.28,
+          3346.83
+        ],
+        "null_sd_pkr": 660.6
+      }
+    },
+    "lesson_05_paired_sign_flip": {
+      "title": "Paired sign-flip test (before/after)",
+      "question": "Did the loyalty programme lift customer spend?",
+      "concept": "flip signs of paired differences; paired t + Wilcoxon comparison",
+      "rows": 3,
+      "columns": [
+        "method",
+        "mean_diff_pkr",
+        "ci_low_pkr",
+        "ci_high_pkr",
+        "statistic",
+        "p_value"
+      ],
+      "results": {
+        "n_customers": 60,
+        "mean_before_pkr": 9438.73,
+        "mean_after_pkr": 10620.34,
+        "mean_diff_pkr": 1181.61,
+        "median_diff_pkr": 991.41,
+        "customers_up": 41,
+        "sign_flip_p": 0.0001,
+        "paired_t_p": 0.0001,
+        "wilcoxon_p": 0.0002
+      }
+    },
+    "lesson_06_bootstrap_diff_ratio": {
+      "title": "Bootstrap difference and ratio of means",
+      "question": "How big is the WhatsApp advantage, in PKR and as a ratio?",
+      "concept": "independent within-group bootstrap; Welch + delta-method CIs",
+      "rows": 4,
+      "columns": [
+        "measure",
+        "method",
+        "estimate",
+        "ci_low",
+        "ci_high"
+      ],
+      "results": {
+        "diff_pkr": 2053.05,
+        "diff_bootstrap_ci": [
+          787.06,
+          3333.58
+        ],
+        "diff_welch_ci": [
+          759.28,
+          3346.83
+        ],
+        "ratio": 1.3391,
+        "ratio_bootstrap_ci": [
+          1.1185,
+          1.5964
+        ],
+        "ratio_delta_ci": [
+          1.1205,
+          1.6002
+        ],
+        "bootstrap_prob_diff_positive": 0.9996
+      }
+    },
+    "lesson_07_permutation_anova": {
+      "title": "Permutation ANOVA (3 channels)",
+      "question": "Do the three channels differ at all?",
+      "concept": "shuffle labels, recompute F; classical ANOVA comparison",
+      "rows": 5,
+      "columns": [
+        "row_type",
+        "name",
+        "n",
+        "mean_pkr",
+        "median_pkr",
+        "sd_pkr",
+        "statistic_f",
+        "p_value"
+      ],
+      "results": {
+        "group_means_pkr": {
+          "Website": 6055.22,
+          "WhatsApp": 8108.27,
+          "Marketplace": 6248.76
+        },
+        "observed_f": 6.1479,
+        "permutation_p": 0.0019,
+        "classical_f": 6.1479,
+        "classical_p": 0.0025,
+        "eta_squared": 0.0493
+      }
+    },
+    "lesson_08_correlation_permutation": {
+      "title": "Correlation permutation test",
+      "question": "Is weekly ad spend really linked to weekly revenue?",
+      "concept": "shuffle revenue against spend; t-transform + Fisher z comparison",
+      "rows": 4,
+      "columns": [
+        "method",
+        "correlation",
+        "ci_low",
+        "ci_high",
+        "p_value"
+      ],
+      "results": {
+        "n_weeks": 52,
+        "pearson_r": 0.8413,
+        "permutation_p": 0.0001,
+        "classical_p": 5.822e-15,
+        "fisher_ci": [
+          0.7378,
+          0.9061
+        ],
+        "bootstrap_r_ci": [
+          0.7705,
+          0.8976
+        ],
+        "spearman_rho": 0.865
+      }
+    },
+    "lesson_09_bootstrap_regression_slope": {
+      "title": "Bootstrap regression slope CI",
+      "question": "What does one extra PKR of ad spend return?",
+      "concept": "pairs bootstrap of OLS slope vs classical OLS standard error",
+      "rows": 3,
+      "columns": [
+        "method",
+        "slope",
+        "se",
+        "ci_low",
+        "ci_high",
+        "p_value"
+      ],
+      "results": {
+        "slope_pkr_per_pkr": 4.5544,
+        "intercept_pkr": 120400.69,
+        "bootstrap_se": 0.3723,
+        "ols_se": 0.4139,
+        "bootstrap_percentile_ci": [
+          3.8117,
+          5.2863
+        ],
+        "bootstrap_bca_ci": [
+          3.8666,
+          5.338
+        ],
+        "ols_ci": [
+          3.7231,
+          5.3856
+        ],
+        "r_squared": 0.7078
+      }
+    },
+    "lesson_10_power_and_limits": {
+      "title": "Power by simulation + when resampling fails",
+      "question": "How much data do we need, and when does resampling mislead?",
+      "concept": "simulated power curves; small-n, dependence, heavy-tail demos",
+      "rows": 20,
+      "columns": [
+        "section",
+        "scenario",
+        "n",
+        "effect_or_param",
+        "estimate",
+        "note"
+      ],
+      "results": {
+        "power_grid": {
+          "0.3": {
+            "20": 0.1575,
+            "40": 0.258,
+            "60": 0.3785,
+            "80": 0.4685,
+            "120": 0.624
+          },
+          "0.5": {
+            "20": 0.351,
+            "40": 0.5915,
+            "60": 0.781,
+            "80": 0.877,
+            "120": 0.9735
+          },
+          "0.8": {
+            "20": 0.692,
+            "40": 0.938,
+            "60": 0.9875,
+            "80": 0.999,
+            "120": 1.0
+          }
+        },
+        "required_n_per_group_for_80pct_power": {
+          "0.3": null,
+          "0.5": 80,
+          "0.8": 40
+        },
+        "small_n_skewed_coverage": 0.8017,
+        "normal_benchmark_coverage": 0.935,
+        "dependent_ar1_naive_coverage": 0.6,
+        "cauchy_bootstrap_se_cv": 0.7262,
+        "normal_bootstrap_se_cv": 0.0967
+      }
+    }
+  },
+  "raw_row_counts": {
+    "orders_SAMPLE.csv": 240,
+    "paired_customers_SAMPLE.csv": 60,
+    "weekly_campaign_SAMPLE.csv": 52
+  }
+}

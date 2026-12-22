@@ -1,0 +1,4 @@
+method,slope,se,ci_low,ci_high,p_value
+pairs_bootstrap_percentile,4.5544,0.3723,3.8117,5.2863,0.0001
+pairs_bootstrap_bca,4.5544,0.3723,3.8666,5.338,0.0001
+classical_ols_t,4.5544,0.4139,3.7231,5.3856,5.822e-15

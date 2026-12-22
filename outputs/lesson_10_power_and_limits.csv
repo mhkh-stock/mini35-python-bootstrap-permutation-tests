@@ -1,0 +1,21 @@
+section,scenario,n,effect_or_param,estimate,note
+power,welch_t_two_sample,20,0.3,0.1575,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,40,0.3,0.258,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,60,0.3,0.3785,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,80,0.3,0.4685,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,120,0.3,0.624,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,20,0.5,0.351,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,40,0.5,0.5915,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,60,0.5,0.781,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,80,0.5,0.877,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,120,0.5,0.9735,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,20,0.8,0.692,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,40,0.8,0.938,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,60,0.8,0.9875,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,80,0.8,0.999,"simulated power, 2000 sims, alpha=0.05"
+power,welch_t_two_sample,120,0.8,1.0,"simulated power, 2000 sims, alpha=0.05"
+failure_demo,small_n_skewed_coverage,8,lognormal sigma=1,0.8017,95% percentile CI covers true mean this often; below 0.95 = undercoverage at tiny n
+failure_demo,normal_benchmark_coverage,30,normal,0.935,"same method, well-behaved data: near 0.95"
+failure_demo,dependent_ar1_naive_coverage,60,AR(1) rho=0.7,0.6,naive bootstrap ignores dependence: CI too narrow
+failure_demo,cauchy_bootstrap_se_cv,50,Cauchy,0.7262,CV of bootstrap SE across samples: unstable
+failure_demo,normal_bootstrap_se_cv,50,normal,0.0967,same quantity for normal data: stable

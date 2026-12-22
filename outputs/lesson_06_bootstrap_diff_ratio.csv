@@ -1,0 +1,5 @@
+measure,method,estimate,ci_low,ci_high
+difference_whatsapp_minus_website_pkr,bootstrap_percentile,2053.05,787.06,3333.58
+difference_whatsapp_minus_website_pkr,welch_t,2053.05,759.28,3346.83
+ratio_whatsapp_over_website,bootstrap_percentile,1.3391,1.1185,1.5964
+ratio_whatsapp_over_website,delta_method_log,1.3391,1.1205,1.6002
