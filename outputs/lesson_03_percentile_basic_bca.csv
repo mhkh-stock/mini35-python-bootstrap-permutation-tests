@@ -1,0 +1,5 @@
+method,estimate_pkr,ci_low_pkr,ci_high_pkr,ci_width_pkr,ci_centre_pkr,z0,acceleration
+percentile,6796.02,6277.54,7334.83,1057.29,6806.18,,
+basic_pivotal,6796.02,6257.21,7314.5,1057.29,6785.85,,
+bca,6796.02,6305.77,7360.18,1054.41,6832.98,0.0125,0.015913
+classical_t,6796.02,6261.73,7330.31,1068.58,6796.02,,

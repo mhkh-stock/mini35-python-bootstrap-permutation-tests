@@ -1,0 +1,3 @@
+method,diff_pkr,ci_low_pkr,ci_high_pkr,statistic,p_value
+permutation_labels,2053.05,,,2053.05,0.0015
+welch_t_test,2053.05,759.28,3346.83,3.1361,0.0021

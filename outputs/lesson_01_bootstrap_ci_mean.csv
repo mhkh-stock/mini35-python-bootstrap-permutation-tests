@@ -1,0 +1,5 @@
+method,estimate_pkr,se_pkr,ci_low_pkr,ci_high_pkr,ci_width_pkr
+bootstrap_percentile,6796.02,270.95,6277.54,7334.83,1057.29
+bootstrap_normal_se,6796.02,270.95,6264.96,7327.08,1062.12
+classical_t,6796.02,271.22,6261.73,7330.31,1068.58
+classical_normal_z,6796.02,271.22,6264.43,7327.6,1063.17

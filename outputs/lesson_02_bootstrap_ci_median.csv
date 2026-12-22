@@ -1,0 +1,4 @@
+statistic,method,estimate_pkr,ci_low_pkr,ci_high_pkr,ci_width_pkr
+median,bootstrap_percentile,5896.78,5341.07,6380.13,1039.06
+median,order_statistic_sign_test,5896.78,5302.08,6374.2,1072.12
+mean_for_contrast,bootstrap_percentile,6796.02,6277.54,7334.83,1057.29
